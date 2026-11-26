@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-11-26T16:26:12.269Z",
+  "database": "isolated disposable replica set; real Atlas not used",
+  "browser": "Microsoft Edge headless, real React/Vite and Express API",
+  "checks": [
+    "separate real React member sessions on disposable replica set",
+    "like updates pressed state, count and MongoDB reaction",
+    "reply display loads full 23-message saved conversation with paging",
+    "reply UI submits, appends saved text and updates persisted reply count",
+    "real 30-second polling updates owner badge for new like and reply",
+    "explicit read state persists after full browser reload",
+    "feed and notification panel fit 320/390/768/1440 layouts",
+    "unlike toggles back, persists zero count and removes withdrawn reaction notice",
+    "member submits bounded report from actual post UI",
+    "moderator review requires confirmation then hides reported content",
+    "hidden post disappears from refreshed member feed and filtered notification history"
+  ],
+  "passed": true
+}

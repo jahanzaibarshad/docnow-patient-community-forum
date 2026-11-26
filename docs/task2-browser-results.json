@@ -1,0 +1,17 @@
+{
+  "checkedAt": "2026-11-26T15:58:09.220Z",
+  "database": "isolated disposable MongoDB; real Atlas not used",
+  "browser": "Microsoft Edge headless with real Vite/React and Express API",
+  "checks": [
+    "login layout fits 320/390/768/1440 widths",
+    "actual React signup, JWT localStorage persistence, authenticated feed and private-post isolation",
+    "real bottom-scroll automatically loads 20/40/45 posts without duplicates or Load More",
+    "feed is reverse chronological",
+    "private post creation, success feedback and refresh to newest",
+    "reload restores JWT session and saved post",
+    "feed fits desktop/tablet/mobile widths",
+    "second account sees own private content and cannot see another private post",
+    "logout clears storage, login works and invalid session returns to sign-in"
+  ],
+  "passed": true
+}
