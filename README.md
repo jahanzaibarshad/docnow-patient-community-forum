@@ -1,5 +1,13 @@
 # DocNow Patient Community Forum
 
+## Independent project configuration
+
+Verification on **2 December 2026**: 90 (59 API + 31 React) tests pass, production build passes, and [cross-project isolation checks](docs/project-isolation-results.json) pass on a disposable replica set. The real DocNow Atlas connection currently fails during the TLS handshake; its network/cluster settings need verification. Earlier successful Atlas/manual acceptance documented below is historical.
+
+DocNow pins its MongoDB database to `docnow_forum`, independently of the database path in the URI. Collections: users, posts, replies, likes, notifications and reports. A `users` collection in another database is separate data. Use a dedicated database user restricted to `readWrite` on `docnow_forum` and a unique private JWT secret.
+
+Local API: http://127.0.0.1:5002; frontend: http://127.0.0.1:5176; session identifier: `docnow_session_token (localStorage)`. Run `npm ci` and `npm run dev` from this repository. No other project's code, server, environment file or installed dependencies are required. Sharing a cluster shares infrastructure availability; separate databases still isolate application collections. Separate clusters are needed if independent infrastructure availability is required.
+
 MERN patient-community forum for **DocNow Telehealth**. This is a sample-data project, not a live clinical service. Tasks 1–3 implement JWT accounts, a newest-first React feed, public/private posts, automatic infinite scroll, likes, replies, polling notifications and basic moderator review. The dedicated DocNow Atlas connection is verified and the owner completed local account, feed, interaction and moderator acceptance. Live deployment and demo recording are deferred at the owner's request.
 
 Repository: https://github.com/jahanzaibarshad/docnow-patient-community-forum

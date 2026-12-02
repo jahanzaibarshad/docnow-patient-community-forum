@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-02T09:37:34.727Z",
+  "environment": "isolated disposable replica set; no real user data changed",
+  "checks": [
+    "All three independent server entry points start together on distinct API ports.",
+    "The same email registers independently in all three apps; each own session authenticates.",
+    "All apps pin separate namespaces despite deliberately wrong URI paths; no shared users collection.",
+    "All six cross-project token combinations are rejected, even with the same temporary signing secret.",
+    "Updating a WanderWays account does not modify matching Hilltop or DocNow accounts.",
+    "App-specific tour, chat and forum endpoints work without contaminating another database.",
+    "Stopping Hilltop leaves WanderWays and DocNow working; stopping WanderWays still leaves DocNow working."
+  ],
+  "passed": true,
+  "liveAtlasCheck": {
+    "date": "2026-12-02",
+    "status": "blocked",
+    "reason": "TLS handshake rejected; current project IP access list and cluster state require verification",
+    "applicationDataMigrationRequired": false
+  }
+}
