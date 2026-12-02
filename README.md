@@ -2,7 +2,7 @@
 
 ## Independent project configuration
 
-Verification on **2 December 2026**: 90 (59 API + 31 React) tests pass, production build passes, and [cross-project isolation checks](docs/project-isolation-results.json) pass on a disposable replica set. The real DocNow Atlas connection currently fails during the TLS handshake; its network/cluster settings need verification. Earlier successful Atlas/manual acceptance documented below is historical.
+Verification on **2 December 2026**: 90 (59 API + 31 React) tests pass, production build passes, and [cross-project isolation checks](docs/project-isolation-results.json) pass on a disposable replica set. The real DocNow Atlas connection was reverified after updating its IP access list: authentication, replica-set support, indexes, ping and API health all pass.
 
 DocNow pins its MongoDB database to `docnow_forum`, independently of the database path in the URI. Collections: users, posts, replies, likes, notifications and reports. A `users` collection in another database is separate data. Use a dedicated database user restricted to `readWrite` on `docnow_forum` and a unique private JWT secret.
 
